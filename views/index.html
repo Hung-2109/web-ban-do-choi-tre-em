@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧸 KidToyStore - Thiên Đường Đồ Chơi Cho Bé</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <a href="/"><i class="fa-solid fa-face-smile-wink"></i> KidToyStore</a>
+    </div>
+    
+    <div class="nav-links">
+      <a href="/" class="active"><i class="fa-solid fa-house"></i> Trang chủ</a>
+      <div class="dropdown">
+        <a href="/categories" class="dropbtn" id="categories-nav-link"><i class="fa-solid fa-shapes"></i> Danh mục <i class="fa-solid fa-chevron-down" style="font-size: 11px;"></i></a>
+        <div class="dropdown-content">
+          <a href="/categories?cat=Do-choi-nhoi-bong">🧸 Gấu bông</a>
+          <a href="/categories?cat=Do-choi-dieu-khien">🚗 Xe điều khiển</a>
+          <a href="/categories?cat=Do-choi-giao-duc">🧩 Đồ chơi giáo dục</a>
+          <a href="/categories?cat=Do-choi-sang-tao">🎨 Đồ chơi sáng tạo</a>
+        </div>
+      </div>
+      <a href="/promotions" id="promotions-nav-link"><i class="fa-solid fa-gift"></i> Ưu đãi</a>
+      <a href="#" id="cart-nav-link" onclick="openCart()"><i class="fa-solid fa-cart-shopping"></i> Giỏ hàng (<span id="cart-count">0</span>)</a>
+      <a href="/admin" id="admin-nav-link" style="display: none;"><i class="fa-solid fa-chart-line"></i> Quản trị</a>
+    </div>
+
+    <div class="nav-auth" id="nav-auth-section">
+      <!-- Nút Đăng nhập/Đăng ký sẽ được tự động render bằng JavaScript -->
+      <a href="/login" class="btn btn-outline">Đăng nhập</a>
+      <a href="/register" class="btn btn-primary">Đăng ký</a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header class="hero">
+    <div class="hero-container">
+      <div class="hero-content">
+        <h2>Chào mừng bé đến với <span>KidToyStore</span>!</h2>
+        <p>Nơi mang lại nụ cười rạng rỡ và chắp cánh ước mơ sáng tạo cho bé yêu với những món đồ chơi thông minh, an toàn.</p>
+        
+        <!-- SEARCH BAR -->
+        <div class="search-container">
+          <input type="text" id="search-input" class="search-input" placeholder="Tìm kiếm đồ chơi bé yêu thích...">
+          <button class="search-btn" onclick="handleSearch()"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+      </div>
+
+      <!-- HERO BANNER CAROUSEL -->
+      <div class="hero-carousel">
+        <div class="carousel-slides">
+          <div class="carousel-slide active">
+            <img src="/image/banner1.jpg" alt="Gian hàng đồ chơi">
+          </div>
+          <div class="carousel-slide">
+            <img src="/image/banner3.jpg" alt="Khuyến mãi đồ chơi">
+          </div>
+        </div>
+        <button class="carousel-prev" onclick="moveSlide(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="carousel-next" onclick="moveSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
+        <div class="carousel-dots">
+          <span class="dot active" onclick="currentSlide(0)"></span>
+          <span class="dot" onclick="currentSlide(1)"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PRODUCT GRID SECTION -->
+  <main class="products-section">
+    <h3 class="section-title"><i class="fa-solid fa-sparkles" style="color: var(--accent);"></i> Danh sách sản phẩm nổi bật</h3>
+    <div class="product-grid" id="product-grid">
+      <!-- Dữ liệu sản phẩm sẽ được tự động đổ vào đây -->
+      <div style="text-align: center; grid-column: 1/-1; padding: 40px; color: var(--text-muted);">
+        <i class="fa-solid fa-spinner fa-spin" style="font-size: 32px; margin-bottom: 10px;"></i>
+        <p>Đang tải danh sách đồ chơi...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="modal" id="detail-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-circle-info" style="color: var(--secondary);"></i> Chi tiết sản phẩm</h3>
+        <span class="close-btn" onclick="closeModal('detail-modal')">&times;</span>
+      </div>
+      <div class="modal-body detail-modal-body">
+        <div class="detail-image">
+          <img id="modal-product-img" src="" alt="Sản phẩm">
+        </div>
+        <div class="detail-info">
+          <span class="detail-category" id="modal-product-category">Do-choi-giao-duc</span>
+          <h4 class="detail-name" id="modal-product-name">Tên sản phẩm đồ chơi mẫu</h4>
+          <p class="detail-price" id="modal-product-price">0 VND</p>
+          <p class="detail-description" id="modal-product-desc">Mô tả sản phẩm...</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('detail-modal')">Đóng</button>
+        <button class="btn btn-primary" id="modal-add-cart-btn"><i class="fa-solid fa-cart-plus"></i> Thêm vào giỏ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART MODAL -->
+  <div class="modal" id="cart-modal">
+    <div class="modal-content" style="max-width: 650px;">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-cart-shopping" style="color: var(--primary);"></i> Giỏ hàng của bé</h3>
+        <span class="close-btn" onclick="closeModal('cart-modal')">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div id="cart-items-wrapper">
+          <!-- Các món đồ chơi đã chọn sẽ được đưa vào đây -->
+        </div>
+        <div style="margin-top: 25px; border-top: 2px dashed #e2edf2; padding-top: 20px; display: flex; justify-content: space-between; align-items: center;">
+          <h4 style="font-size: 18px; font-weight: 700;">Tổng cộng:</h4>
+          <p id="cart-total-price" style="font-size: 24px; font-weight: 800; color: var(--primary);">0 VND</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('cart-modal')">Tiếp tục mua sắm</button>
+        <button class="btn btn-primary" onclick="checkout()"><i class="fa-solid fa-circle-check"></i> Thanh toán</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-notify" class="toast">Đã thêm thành công!</div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>🧸 KidToyStore</h4>
+        <p>Hệ thống phân phối đồ chơi trẻ em chính hãng, an toàn và thông minh hàng đầu Việt Nam. Sự phát triển toàn diện của bé là hạnh phúc của chúng tôi.</p>
+      </div>
+      <div class="footer-col">
+        <h4>📞 Liên hệ</h4>
+        <p><i class="fa-solid fa-location-dot"></i> 123 Đường Sáng Tạo, Quận 1, TP. HCM</p>
+        <p><i class="fa-solid fa-phone"></i> Hotline: 1800 6688 (Miễn phí)</p>
+        <p><i class="fa-solid fa-envelope"></i> Email: support@kidtoystore.com</p>
+      </div>
+      <div class="footer-col">
+        <h4>🛒 Danh mục bán chạy</h4>
+        <ul>
+          <li>🧸 Đồ chơi nhồi bông đáng yêu</li>
+          <li>🧩 Xếp hình Lego giáo dục</li>
+          <li>🚗 Xe đua điều khiển tốc độ</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 KidToyStore. Tất cả các quyền được bảo lưu. Thiết kế bởi Antigravity.</p>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT SCRIPTS -->
+  <script src="/js/auth.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

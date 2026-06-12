@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "name": "Gấu bông",
+    "price": 150000,
+    "category": "Đồ chơi nhồi bông",
+    "image": "images/gau.jpg",
+    "description": "Gấu bông mềm mại, an toàn cho trẻ em."
+  },
+  {
+    "id": 2,
+    "name": "Xe điều khiển",
+    "price": 350000,
+    "category": "Đồ chơi điều khiển",
+    "image": "images/xe.jpg",
+    "description": "Xe điều khiển hiện đại, an toàn cho trẻ em."
+  },
+  {
+    "id": 3,
+    "name": "Bong bóng",
+    "price": 50000,
+    "category": "Đồ chơi giáo dục",
+    "image": "images/bong-bong.jpg",
+    "description": "Bong bóng an toàn, thích hợp cho trẻ em."
+  },
+  {
+    "id": 4,
+    "name": "Tập vẽ",
+    "price": 80000,
+    "category": "Đồ chơi sáng tạo",
+    "image": "images/tap-ve.jpg",
+    "description": "Tập vẽ giúp trẻ phát triển khả năng sáng tạo."
+  }
+]

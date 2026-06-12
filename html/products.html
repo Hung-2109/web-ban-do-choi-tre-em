@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Sản phẩm</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+  <header>
+    <h1>🧸 Danh sách sản phẩm</h1>
+  </header>
+
+  <nav>
+    <a href="../index.html">Trang chủ</a>
+    <a href="products.html">Sản phẩm</a>
+    <a href="cart.html">Giỏ hàng</a>
+    <a href="login.html">Đăng nhập</a>
+  </nav>
+
+  <section class="categories">
+    <h2>Danh mục đồ chơi</h2>
+
+    <div class="category-container">
+      <button onclick="filterProducts('all')">Tất cả</button>
+
+      <button onclick="filterProducts('Do-choi-nhoi-bong')">
+        🧸 Gấu bông
+      </button>
+
+      <button onclick="filterProducts('Do-choi-dieu-khien')">
+        🚗 Xe điều khiển
+      </button>
+
+      <button onclick="filterProducts('Do-choi-giao-duc')">
+        🧩 Giáo dục
+      </button>
+
+      <button onclick="filterProducts('Do-choi-sang-tao')">
+        🎨 Sáng tạo
+      </button>
+    </div>
+  </section>
+
+  <section id="product-list"></section>
+
+  <script src="../javascript/products.js"></script>
+</body>
+
+</html>

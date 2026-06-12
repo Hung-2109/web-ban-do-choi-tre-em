@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🛠️ Admin Dashboard - KidToyStore</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body style="background-color: #f4f7f9;">
+
+  <div class="admin-layout">
+    
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-logo">
+        <i class="fa-solid fa-face-smile-wink" style="color: var(--primary);"></i> KidToyStore Admin
+      </div>
+      <ul class="sidebar-menu">
+        <li class="active"><a href="#" id="menu-dashboard-link" onclick="switchSection('dashboard')"><i class="fa-solid fa-chart-pie"></i> Bảng điều khiển</a></li>
+        <li><a href="#" id="menu-products-link" onclick="switchSection('products')"><i class="fa-solid fa-boxes-stacked"></i> Danh sách sản phẩm</a></li>
+        <li><a href="/"><i class="fa-solid fa-store"></i> Xem Cửa hàng</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="btn btn-outline" style="width: 100%; border-color: #ff4757; color: #ff4757; background-color: transparent;" onclick="logoutAdmin()">
+          <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+      
+      <!-- HEADER -->
+      <header class="admin-header">
+        <div class="admin-title">
+          <h2 id="section-title">Bảng điều khiển thống kê</h2>
+          <p id="section-subtitle">Tổng quan thông tin về kho hàng và số liệu hoạt động</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 15px;">
+          <span style="font-weight: 600; color: var(--text-muted);"><i class="fa-solid fa-user-tie"></i> Xin chào, <span id="admin-username">Admin</span></span>
+        </div>
+      </header>
+
+      <!-- SECTION 1: DASHBOARD STATS & CHARTS -->
+      <section id="section-dashboard">
+        
+        <!-- DASHBOARD CARDS -->
+        <div class="dashboard-grid">
+          
+          <div class="dashboard-card card-blue">
+            <div class="card-icon"><i class="fa-solid fa-box"></i></div>
+            <div class="card-info">
+              <h4>Tổng số sản phẩm</h4>
+              <p id="stat-total-products">0</p>
+            </div>
+          </div>
+
+          <div class="dashboard-card card-green">
+            <div class="card-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+            <div class="card-info">
+              <h4>Giá trị kho hàng</h4>
+              <p id="stat-total-value">0 VND</p>
+            </div>
+          </div>
+
+          <div class="dashboard-card card-orange">
+            <div class="card-icon"><i class="fa-solid fa-arrow-up-wide-short"></i></div>
+            <div class="card-info">
+              <h4>Giá lớn nhất</h4>
+              <p id="stat-max-price">0 VND</p>
+            </div>
+          </div>
+
+          <div class="dashboard-card card-red">
+            <div class="card-icon"><i class="fa-solid fa-arrow-down-wide-short"></i></div>
+            <div class="card-info">
+              <h4>Giá nhỏ nhất</h4>
+              <p id="stat-min-price">0 VND</p>
+            </div>
+          </div>
+
+          <div class="dashboard-card card-purple">
+            <div class="card-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+            <div class="card-info">
+              <h4>Giá trung bình</h4>
+              <p id="stat-avg-price">0 VND</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- CHARTS VISUALIZATION PANEL -->
+        <div class="visual-section">
+          
+          <div class="visual-card">
+            <div class="visual-header">
+              <h3><i class="fa-solid fa-chart-line" style="color: var(--primary);"></i> Xu hướng phát triển kho hàng</h3>
+              <div>
+                <select id="chart-filter" class="form-control" style="padding: 6px 15px; border-radius: 20px; width: 140px; font-size: 14px;" onchange="updateChartData()">
+                  <option value="day">Thống kê theo ngày</option>
+                  <option value="month" selected>Thống kê theo tháng</option>
+                  <option value="year">Thống kê theo năm</option>
+                </select>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="inventoryChart"></canvas>
+            </div>
+          </div>
+
+          <div class="visual-card">
+            <div class="visual-header">
+              <h3><i class="fa-solid fa-chart-pie" style="color: var(--secondary);"></i> Phân bố danh mục</h3>
+            </div>
+            <div class="chart-container" style="height: 280px;">
+              <canvas id="categoryPieChart"></canvas>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- STATISTICS TABLES SECTION -->
+        <div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+          
+          <!-- Bảng theo Ngày -->
+          <div class="visual-card">
+            <div class="visual-header">
+              <h3><i class="fa-solid fa-calendar-day" style="color: var(--primary);"></i> Thống kê theo Ngày</h3>
+            </div>
+            <div class="table-wrapper" style="max-height: 250px; overflow-y: auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Ngày trong tháng</th>
+                    <th style="text-align: center;">Số sản phẩm</th>
+                    <th style="text-align: right;">Tổng giá trị</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-stats-day">
+                  <tr>
+                    <td colspan="3" style="text-align: center; color: var(--text-muted); padding: 15px;">Đang tải...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Bảng theo Tháng -->
+          <div class="visual-card">
+            <div class="visual-header">
+              <h3><i class="fa-solid fa-calendar-week" style="color: var(--secondary);"></i> Thống kê theo Tháng</h3>
+            </div>
+            <div class="table-wrapper" style="max-height: 250px; overflow-y: auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tháng</th>
+                    <th style="text-align: center;">Số sản phẩm</th>
+                    <th style="text-align: right;">Tổng giá trị</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-stats-month">
+                  <tr>
+                    <td colspan="3" style="text-align: center; color: var(--text-muted); padding: 15px;">Đang tải...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Bảng theo Năm -->
+          <div class="visual-card">
+            <div class="visual-header">
+              <h3><i class="fa-solid fa-calendar" style="color: #a55eea;"></i> Thống kê theo Năm</h3>
+            </div>
+            <div class="table-wrapper" style="max-height: 250px; overflow-y: auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Năm</th>
+                    <th style="text-align: center;">Số sản phẩm</th>
+                    <th style="text-align: right;">Tổng giá trị</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-stats-year">
+                  <tr>
+                    <td colspan="3" style="text-align: center; color: var(--text-muted); padding: 15px;">Đang tải...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- SECTION 2: PRODUCT MANAGEMENT TABLE -->
+      <section id="section-products" style="display: none;">
+        
+        <div class="data-table-section">
+          <div class="table-header">
+            <div class="table-title"><i class="fa-solid fa-list-check" style="color: var(--primary);"></i> Danh sách sản phẩm đồ chơi</div>
+            <div class="table-controls">
+              <!-- Search bar in product management -->
+              <input type="text" id="admin-search-input" class="form-control" style="width: 250px; border-radius: 20px; padding: 8px 18px;" placeholder="Tìm kiếm tên sản phẩm..." oninput="handleAdminSearch()">
+              
+              <button class="btn btn-primary" onclick="openCreateModal()"><i class="fa-solid fa-plus"></i> Thêm sản phẩm</button>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 80px;">Ảnh</th>
+                  <th>Tên đồ chơi</th>
+                  <th>Danh mục</th>
+                  <th>Giá tiền</th>
+                  <th style="width: 280px;">Mô tả</th>
+                  <th>Ngày tạo</th>
+                  <th style="text-align: center; width: 120px;">Hành động</th>
+                </tr>
+              </thead>
+              <tbody id="admin-product-tbody">
+                <!-- Danh sách sản phẩm được render qua Javascript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- CRUD MODAL (ADD / EDIT PRODUCT) -->
+  <div class="modal" id="product-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">Thêm sản phẩm mới</h3>
+        <span class="close-btn" onclick="closeModal('product-modal')">&times;</span>
+      </div>
+      <form id="product-form">
+        <input type="hidden" id="product-id">
+        <div class="modal-body">
+          
+          <div class="form-group">
+            <label class="form-label" for="product-name">Tên sản phẩm *</label>
+            <input type="text" id="product-name" class="form-control" placeholder="Ví dụ: Xe ô tô cứu hỏa mini..." required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="product-price">Giá tiền (VND) *</label>
+            <input type="number" id="product-price" class="form-control" placeholder="Ví dụ: 120000" min="0" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="product-category">Danh mục đồ chơi *</label>
+            <select id="product-category" class="form-control" required>
+              <option value="">Chọn danh mục...</option>
+              <option value="Do-choi-nhoi-bong">🧸 Đồ chơi nhồi bông</option>
+              <option value="Do-choi-dieu-khien">🚗 Đồ chơi điều khiển</option>
+              <option value="Do-choi-giao-duc">🧩 Đồ chơi giáo dục</option>
+              <option value="Do-choi-sang-tao">🎨 Đồ chơi sáng tạo</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="product-image">Đường dẫn hình ảnh (Image URL)</label>
+            <input type="text" id="product-image" class="form-control" placeholder="https://images.unsplash.com/...">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="product-desc">Mô tả chi tiết</label>
+            <textarea id="product-desc" class="form-control" rows="4" placeholder="Mô tả chất liệu, độ tuổi phù hợp, nguồn gốc sản phẩm..."></textarea>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('product-modal')">Hủy</button>
+          <button type="submit" class="btn btn-primary" id="btn-submit-product">Lưu thay đổi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONFIRM DELETE MODAL -->
+  <div class="modal" id="confirm-delete-modal">
+    <div class="modal-content" style="max-width: 420px; text-align: center; padding: 35px 25px;">
+      <div style="font-size: 55px; color: var(--danger); margin-bottom: 15px;">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 10px; color: var(--text);">Xác nhận xóa sản phẩm</h3>
+      <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 25px; line-height: 1.5;">Bạn có chắc chắn muốn xóa món đồ chơi này khỏi cửa hàng? Thao tác này không thể hoàn tác.</p>
+      <input type="hidden" id="delete-product-id">
+      <div style="display: flex; justify-content: center; gap: 15px;">
+        <button class="btn btn-outline" onclick="closeModal('confirm-delete-modal')">Hủy bỏ</button>
+        <button class="btn btn-danger" onclick="submitDeleteProduct()"><i class="fa-regular fa-trash-can"></i> Xác nhận xóa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-notify" class="toast">Thành công!</div>
+
+  <!-- SCRIPTS -->
+  <script src="/js/admin.js"></script>
+</body>
+</html>
